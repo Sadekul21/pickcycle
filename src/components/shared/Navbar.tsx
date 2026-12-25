@@ -10,7 +10,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
   { name: "Services", href: "/services" },
-  { name: "Categories", href: "/categories" },
+  { name: "Categories", href: "/waste-categories" },
 ];
 
 export default function Navbar() {

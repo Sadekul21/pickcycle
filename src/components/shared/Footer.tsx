@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { getCategories } from "@/lib/categories";
 import Logo from "./Logo";
 import SocialLinks from "./SocialLinks";
 
@@ -7,17 +8,12 @@ const exploreLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
   { name: "Services", href: "/services" },
-  { name: "Categories", href: "/categories" },
+  { name: "Categories", href: "/waste-categories" },
 ];
 
-const categoryLinks = [
-  { name: "Plastic", href: "/categories/plastic" },
-  { name: "Paper", href: "/categories/paper" },
-  { name: "Glass", href: "/categories/glass" },
-  { name: "Organic", href: "/categories/organic" },
-];
+export default async function Footer() {
+  const categories = await getCategories();
 
-export default function Footer() {
   return (
     <footer className="bg-deep text-[15px] text-haze">
       <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 pt-16 pb-9 lg:grid-cols-[1.7fr_1fr_1fr_1.2fr]">
@@ -51,13 +47,13 @@ export default function Footer() {
             We collect
           </h2>
           <ul>
-            {categoryLinks.map((link) => (
-              <li key={link.href}>
+            {categories?.map((category) => (
+              <li key={category._id}>
                 <Link
-                  href={link.href}
+                  href={`/waste-categories/${category.slug}`}
                   className="inline-flex min-h-11 items-center hover:text-lime"
                 >
-                  {link.name}
+                  {category.name}
                 </Link>
               </li>
             ))}
