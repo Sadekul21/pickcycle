@@ -6,14 +6,20 @@ import toast from "react-hot-toast";
 import FormError from "@/components/shared/FormError";
 import FormInput from "@/components/shared/FormInput";
 import { authClient } from "@/lib/auth-client";
+import { getDashboardLink } from "@/lib/dashboard";
 import { isValidEmail } from "@/lib/validation";
+import type { Role } from "@/types/user";
+
+type Props = {
+  redirectTo?: string;
+};
 
 type Errors = {
   email?: string;
   password?: string;
 };
 
-export default function LoginForm() {
+export default function LoginForm({ redirectTo }: Props) {
   const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState("");
@@ -50,7 +56,7 @@ export default function LoginForm() {
     }
 
     toast.success(`Welcome back, ${data.user.name}`);
-    router.push("/");
+    router.push(redirectTo || getDashboardLink(data.user.role as Role));
     router.refresh();
   };
 

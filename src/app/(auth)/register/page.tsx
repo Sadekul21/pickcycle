@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import AuthShell from "@/components/auth/AuthShell";
 import GoogleButton from "@/components/auth/GoogleButton";
 import RegisterForm from "@/components/auth/RegisterForm";
+import { getDashboardLink } from "@/lib/dashboard";
 import { getUser } from "@/lib/session";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default async function RegisterPage() {
   const user = await getUser();
-  if (user) redirect("/");
+  if (user) redirect(getDashboardLink(user.role));
 
   return (
     <AuthShell

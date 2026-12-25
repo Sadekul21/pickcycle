@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import type { Role, User } from "@/types/user";
 import { auth } from "./auth";
 
@@ -24,3 +25,13 @@ export const getUser = cache(async (): Promise<User | null> => {
     return null;
   }
 });
+
+export const requireRole = async (role: Role) => {
+  const user = await getUser();
+
+  if (!user) redirect("/login");
+  if (user.role !== role) redirect("/access-denied");
+  if (role === "customer" && !user.phone) redirect("/add-phone");
+
+  return user;
+};

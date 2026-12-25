@@ -4,14 +4,18 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 
-export default function GoogleButton() {
+type Props = {
+  redirectTo?: string;
+};
+
+export default function GoogleButton({ redirectTo }: Props) {
   const [loading, setLoading] = useState(false);
 
   const handleGoogleLogin = async () => {
     setLoading(true);
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/",
+      callbackURL: redirectTo || "/login",
       newUserCallbackURL: "/add-phone",
       errorCallbackURL: "/login",
     });

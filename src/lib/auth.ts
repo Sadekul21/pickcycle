@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { APIError, createAuthMiddleware } from "better-auth/api";
+import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 import { isValidPhone } from "./validation";
 
@@ -49,4 +50,12 @@ export const auth = betterAuth({
       }
     }),
   },
+  plugins: [
+    jwt({
+      jwt: {
+        expirationTime: "15m",
+        definePayload: ({ user }) => ({ email: user.email }),
+      },
+    }),
+  ],
 });
