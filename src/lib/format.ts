@@ -1,1 +1,28 @@
+const timeZone = "Asia/Kuala_Lumpur";
+
 export const formatPrice = (amount: number) => `RM ${amount.toFixed(2)}`;
+
+export const formatWeight = (weight: number) => `${Number(weight.toFixed(2))} kg`;
+
+export const formatDate = (date: string, month: "long" | "short" = "long") =>
+  new Date(date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month,
+    year: "numeric",
+    timeZone,
+  });
+
+export const formatDateTime = (date: string) =>
+  new Date(date).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone,
+  });
+
+export const getTomorrow = () => {
+  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  return tomorrow.toLocaleDateString("en-CA", { timeZone });
+};
