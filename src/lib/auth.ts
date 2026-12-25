@@ -38,7 +38,7 @@ export const auth = betterAuth({
       const isUpdate = ctx.path === "/update-user";
       if (!isSignUp && !isUpdate) return;
 
-      const { name, phone } = ctx.body;
+      const { name, phone, image } = ctx.body;
 
       if ((isSignUp || name !== undefined) && !String(name ?? "").trim()) {
         throw new APIError("BAD_REQUEST", { message: "Full name is required." });
@@ -47,6 +47,9 @@ export const auth = betterAuth({
         throw new APIError("BAD_REQUEST", {
           message: "Enter a valid phone number.",
         });
+      }
+      if (image && !String(image).startsWith("https://res.cloudinary.com/")) {
+        throw new APIError("BAD_REQUEST", { message: "Upload a valid photo." });
       }
     }),
   },
