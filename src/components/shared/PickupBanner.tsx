@@ -16,7 +16,7 @@ export default function PickupBanner() {
         </Link>
       </div>
 
-      <div className="relative h-[300px] md:h-[470px]">
+      <div className="relative h-[300px] md:h-auto md:min-h-[470px]">
         <Image
           src="/images/collector-with-bin.jpg"
           alt="A collector in an orange uniform wheels a white bin across a street"

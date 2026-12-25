@@ -6,9 +6,10 @@ import type { Category } from "@/types/category";
 
 type Props = {
   category: Category;
+  showExamples?: boolean;
 };
 
-export default function CategoryCard({ category }: Props) {
+export default function CategoryCard({ category, showExamples }: Props) {
   const detailsLink = `/waste-categories/${category.slug}`;
 
   return (
@@ -36,6 +37,12 @@ export default function CategoryCard({ category }: Props) {
       <p className="mt-2 text-sm text-muted md:text-base">
         {category.description}
       </p>
+
+      {showExamples && category.examples.length > 0 && (
+        <p className="mt-2.5 text-sm md:text-[15px]">
+          <b>We accept:</b> {category.examples.join(", ")}
+        </p>
+      )}
 
       <Link
         href={detailsLink}
