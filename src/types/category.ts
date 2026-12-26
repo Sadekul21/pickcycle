@@ -8,3 +8,9 @@ export type Category = {
   image: string;
   isActive: boolean;
 };
+
+export type AdminCategory = Category & {
+  requestCount: number;
+  priceHistory: { price: number; date: string }[];
+  createdAt: string;
+};

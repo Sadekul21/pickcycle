@@ -26,3 +26,9 @@ export const getTomorrow = () => {
   const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
   return tomorrow.toLocaleDateString("en-CA", { timeZone });
 };
+
+export const formatCount = (
+  count: number,
+  word: string,
+  plural = `${word}s`
+) => `${count} ${count === 1 ? word : plural}`;

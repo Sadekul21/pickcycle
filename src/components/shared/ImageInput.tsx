@@ -8,6 +8,7 @@ import { uploadImage } from "@/lib/upload";
 type Props = {
   label: string;
   value: string | null;
+  error?: string;
   onChange: (image: string | null) => void;
   onUploading?: (uploading: boolean) => void;
 };
@@ -18,12 +19,15 @@ const buttonClass =
 export default function ImageInput({
   label,
   value,
+  error,
   onChange,
   onUploading,
 }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
-  const [error, setError] = useState("");
+  const [uploadError, setUploadError] = useState("");
+
+  const errorText = uploadError || error;
 
   const chooseFile = () => fileRef.current?.click();
 
@@ -32,13 +36,13 @@ export default function ImageInput({
     e.target.value = "";
     if (!file) return;
 
-    setError("");
+    setUploadError("");
     setUploading(true);
     onUploading?.(true);
     try {
       onChange(await uploadImage(file));
     } catch (error) {
-      setError((error as Error).message);
+      setUploadError((error as Error).message);
     }
     setUploading(false);
     onUploading?.(false);
@@ -81,7 +85,9 @@ export default function ImageInput({
           type="button"
           onClick={chooseFile}
           disabled={uploading}
-          className="flex min-h-23 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-[1.5px] border-dashed border-edge bg-soft px-4 text-[15px] font-bold disabled:cursor-not-allowed"
+          className={`flex min-h-23 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-[1.5px] border-dashed bg-soft px-4 text-[15px] font-bold disabled:cursor-not-allowed ${
+            errorText ? "border-rust" : "border-edge"
+          }`}
         >
           {uploading ? (
             <span className="loading loading-spinner loading-sm" />
@@ -92,9 +98,9 @@ export default function ImageInput({
         </button>
       )}
 
-      {error && (
+      {errorText && (
         <p role="alert" className="mt-1.5 text-sm font-semibold text-rust">
-          {error}
+          {errorText}
         </p>
       )}
       <p className="mt-1.5 text-sm text-muted">JPG, PNG or WebP, up to 4 MB.</p>

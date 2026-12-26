@@ -5,3 +5,7 @@ export type Area = {
   description: string;
   isActive: boolean;
 };
+
+export type AdminArea = Area & {
+  requestCount: number;
+};

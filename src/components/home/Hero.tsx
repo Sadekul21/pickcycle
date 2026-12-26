@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
+import AreaNames from "./AreaNames";
 
 export default function Hero() {
   return (
@@ -31,7 +33,9 @@ export default function Hero() {
 
         <p className="mt-10 flex max-w-[500px] gap-3 border-t border-pine pt-5 text-[15px] text-haze">
           <MapPin size={20} className="mt-0.5 shrink-0 text-lime" />
-          Now collecting in Bangsar, Cheras, SS2 and Subang Jaya.
+          <Suspense fallback="Now collecting in...">
+            <AreaNames />
+          </Suspense>
         </p>
       </div>
 
