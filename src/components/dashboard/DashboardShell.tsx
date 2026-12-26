@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, Menu, PanelLeft, X } from "lucide-react";
 import toast from "react-hot-toast";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import Logo from "@/components/shared/Logo";
 import ProfileMenu from "@/components/shared/ProfileMenu";
 import UserAvatar from "@/components/shared/UserAvatar";
+import { apiFetch } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import type { User } from "@/types/user";
 import { sidebarLinks } from "./sidebarLinks";
@@ -21,9 +23,33 @@ type Props = {
 export default function DashboardShell({ user, children }: Props) {
   const [collapsed, setCollapsed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [unread, setUnread] = useState(0);
   const pathname = usePathname();
   const router = useRouter();
   const links = sidebarLinks[user.role];
+  const notificationsLink =
+    links.find(({ name }) => name === "Notifications")?.href ?? "/";
+
+  useEffect(() => {
+    const loadUnread = async () => {
+      try {
+        const { count } = await apiFetch<{ count: number }>(
+          "/notifications/unread-count"
+        );
+        setUnread(count);
+      } catch {
+        setUnread(0);
+      }
+    };
+
+    loadUnread();
+    window.addEventListener("focus", loadUnread);
+    window.addEventListener("notifications-read", loadUnread);
+    return () => {
+      window.removeEventListener("focus", loadUnread);
+      window.removeEventListener("notifications-read", loadUnread);
+    };
+  }, [pathname]);
 
   const isActive = (href: string) =>
     href === "/dashboard" ? pathname === href : pathname.startsWith(href);
@@ -110,14 +136,21 @@ export default function DashboardShell({ user, children }: Props) {
 
       <header className="sticky top-0 z-30 flex h-17 items-center justify-between bg-forest px-4 text-soft md:hidden">
         <Logo />
-        <button
-          type="button"
-          onClick={() => setMenuOpen(true)}
-          aria-label="Open menu"
-          className="flex size-11 cursor-pointer items-center justify-center rounded-xl bg-pine"
-        >
-          <Menu size={22} />
-        </button>
+        <div className="flex gap-2">
+          <NotificationBell
+            href={notificationsLink}
+            unread={unread}
+            className="size-11 bg-pine"
+          />
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-xl bg-pine"
+          >
+            <Menu size={22} />
+          </button>
+        </div>
       </header>
 
       {menuOpen && (
@@ -175,7 +208,12 @@ export default function DashboardShell({ user, children }: Props) {
       )}
 
       <main className="relative min-w-0 flex-1 px-4 py-6 md:px-7 xl:px-9">
-        <div className="absolute top-6 right-7 hidden md:block xl:right-9">
+        <div className="absolute top-6 right-7 hidden items-center gap-3 md:flex xl:right-9">
+          <NotificationBell
+            href={notificationsLink}
+            unread={unread}
+            className="size-12 border border-line bg-white hover:bg-soft"
+          />
           <ProfileMenu user={user} onLogout={handleLogout} />
         </div>
         {children}
