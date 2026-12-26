@@ -3,6 +3,7 @@ import type {
   PickupRequest,
   RequestStatus,
 } from "@/types/request";
+import type { StatusCount } from "@/types/stats";
 import { formatPrice, formatWeight } from "./format";
 
 export const statusOptions: { value: RequestStatus; text: string }[] = [
@@ -23,6 +24,14 @@ export const paymentOptions: { value: PaymentStatus; text: string }[] = [
   { value: "PAID", text: "Paid" },
   { value: "FAILED", text: "Failed" },
 ];
+
+export const countStatus = (
+  statuses: StatusCount[],
+  ...wanted: RequestStatus[]
+) =>
+  statuses
+    .filter(({ status }) => wanted.includes(status))
+    .reduce((total, { count }) => total + count, 0);
 
 export const canCancel = (status: RequestStatus) =>
   ["REQUESTED", "APPROVED", "SCHEDULED"].includes(status);

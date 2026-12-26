@@ -8,7 +8,7 @@ type Props = {
   request: PickupRequest;
 };
 
-const smallestPayment = 2;
+export const smallestPayment = 2;
 
 export default function PayPanel({ request }: Props) {
   const { paymentStatus } = request;

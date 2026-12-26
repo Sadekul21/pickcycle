@@ -37,6 +37,12 @@ export const formatTime = (date: string) =>
     timeZone,
   });
 
+export const formatMonth = (month: string) =>
+  new Date(`${month}-01`).toLocaleDateString("en-US", {
+    month: "short",
+    timeZone: "UTC",
+  });
+
 export const getToday = () =>
   new Date().toLocaleDateString("en-CA", { timeZone });
 
