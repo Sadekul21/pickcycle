@@ -30,7 +30,7 @@ export const getUser = cache(async (): Promise<User | null> => {
 export const requireRole = async (role: Role) => {
   const user = await getUser();
 
-  if (!user) redirect("/login");
+  if (!user) redirect("/unauthorized");
   if (user.role !== role) redirect("/access-denied");
   if (user.mustChangePassword) redirect("/set-password");
   if (role === "customer" && !user.phone) redirect("/add-phone");
