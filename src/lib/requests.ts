@@ -49,3 +49,13 @@ export const getFeeText = (request: PickupRequest) =>
   request.finalFee === null
     ? `${formatPrice(request.estimatedFee)} est.`
     : formatPrice(request.finalFee);
+
+export const getItemTotal = (weight: number, pricePerKg: number) =>
+  Math.round((weight * pricePerKg + Number.EPSILON) * 100) / 100;
+
+export const getWeighedFee = ({ items }: PickupRequest) =>
+  items.reduce(
+    (total, item) =>
+      total + getItemTotal(item.actualWeight ?? 0, item.pricePerKg),
+    0
+  );

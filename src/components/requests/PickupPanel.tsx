@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { formatDate, formatDateTime } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 import { isStopped } from "@/lib/requests";
 import type { PickupRequest } from "@/types/request";
 
@@ -8,7 +8,7 @@ type Props = {
 };
 
 const getPickupTime = (request: PickupRequest) => {
-  if (request.collectedAt) return formatDateTime(request.collectedAt);
+  if (request.collectedAt) return formatDate(request.collectedAt);
   if (request.scheduledDate) {
     return `${formatDate(request.scheduledDate)}, ${request.scheduledSlot}`;
   }

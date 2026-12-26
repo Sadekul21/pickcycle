@@ -1,6 +1,10 @@
 const timeZone = "Asia/Kuala_Lumpur";
 
-export const formatPrice = (amount: number) => `RM ${amount.toFixed(2)}`;
+export const formatPrice = (amount: number) =>
+  `RM ${amount.toLocaleString("en-GB", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 
 export const formatNumber = (value: number) =>
   value.toLocaleString("en-GB", { maximumFractionDigits: 2 });
@@ -24,6 +28,9 @@ export const formatDateTime = (date: string) =>
     hour12: true,
     timeZone,
   });
+
+export const getToday = () =>
+  new Date().toLocaleDateString("en-CA", { timeZone });
 
 export const getTomorrow = () => {
   const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
