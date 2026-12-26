@@ -1,0 +1,40 @@
+import type { PickupRequest, RequestStatus } from "@/types/request";
+import { formatPrice, formatWeight } from "./format";
+
+export const statusOptions: { value: RequestStatus; text: string }[] = [
+  { value: "REQUESTED", text: "Requested" },
+  { value: "APPROVED", text: "Approved" },
+  { value: "SCHEDULED", text: "Scheduled" },
+  { value: "COLLECTED", text: "Collected" },
+  { value: "AWAITING_PAYMENT", text: "Awaiting payment" },
+  { value: "PAID", text: "Paid" },
+  { value: "COMPLETED", text: "Completed" },
+  { value: "REJECTED", text: "Rejected" },
+  { value: "CANCELLED", text: "Cancelled" },
+];
+
+export const canCancel = (status: RequestStatus) =>
+  ["REQUESTED", "APPROVED", "SCHEDULED"].includes(status);
+
+export const isStopped = (status: RequestStatus) =>
+  status === "REJECTED" || status === "CANCELLED";
+
+export const getMaterials = (request: PickupRequest) =>
+  request.items.map((item) => item.name).join(", ");
+
+export const getWeightText = ({ items }: PickupRequest) => {
+  const isWeighed = items.every((item) => item.actualWeight !== null);
+  const total = items.reduce(
+    (sum, item) => sum + (item.actualWeight ?? item.estimatedWeight),
+    0
+  );
+  return isWeighed ? formatWeight(total) : `${formatWeight(total)} est.`;
+};
+
+export const getFee = ({ finalFee, estimatedFee }: PickupRequest) =>
+  finalFee ?? estimatedFee;
+
+export const getFeeText = (request: PickupRequest) =>
+  request.finalFee === null
+    ? `${formatPrice(request.estimatedFee)} est.`
+    : formatPrice(request.finalFee);
