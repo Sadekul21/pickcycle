@@ -6,7 +6,7 @@ type Props = {
   statuses: StatusCount[];
 };
 
-const colors = {
+export const statusColors = {
   REQUESTED: "bg-edge",
   APPROVED: "bg-ice",
   SCHEDULED: "bg-aqua",
@@ -23,7 +23,7 @@ export default function StatusBars({ statuses }: Props) {
     .map(({ value, text }) => ({
       label: text,
       value: statuses.find(({ status }) => status === value)?.count ?? 0,
-      color: colors[value],
+      color: statusColors[value],
     }))
     .filter(({ value }) => value > 0);
 

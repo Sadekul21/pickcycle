@@ -5,12 +5,17 @@ import { formatMonth, formatNumber } from "@/lib/format";
 
 type Props = {
   label: string;
+  emptyText?: string;
   data: { month: string; value: number }[];
 };
 
-export default function MonthlyBars({ label, data }: Props) {
+export default function MonthlyBars({
+  label,
+  emptyText = "Nothing collected yet.",
+  data,
+}: Props) {
   if (data.every(({ value }) => value === 0)) {
-    return <p className="py-14 text-center text-muted">Nothing collected yet.</p>;
+    return <p className="py-14 text-center text-muted">{emptyText}</p>;
   }
 
   const bars = data.map(({ month, value }, index) => ({
