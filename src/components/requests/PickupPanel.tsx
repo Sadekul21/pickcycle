@@ -66,7 +66,7 @@ export default function PickupPanel({ request }: Props) {
             className="h-[130px] w-[190px] rounded-xl object-cover"
           />
           <figcaption className="mt-1.5 text-sm text-muted">
-            Photo from your operator
+            Photo from the operator
           </figcaption>
         </figure>
       )}

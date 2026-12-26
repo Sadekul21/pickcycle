@@ -1,4 +1,8 @@
-import type { PickupRequest, RequestStatus } from "@/types/request";
+import type {
+  PaymentStatus,
+  PickupRequest,
+  RequestStatus,
+} from "@/types/request";
 import { formatPrice, formatWeight } from "./format";
 
 export const statusOptions: { value: RequestStatus; text: string }[] = [
@@ -11,6 +15,13 @@ export const statusOptions: { value: RequestStatus; text: string }[] = [
   { value: "COMPLETED", text: "Completed" },
   { value: "REJECTED", text: "Rejected" },
   { value: "CANCELLED", text: "Cancelled" },
+];
+
+export const paymentOptions: { value: PaymentStatus; text: string }[] = [
+  { value: "UNPAID", text: "Unpaid" },
+  { value: "PENDING", text: "Pending" },
+  { value: "PAID", text: "Paid" },
+  { value: "FAILED", text: "Failed" },
 ];
 
 export const canCancel = (status: RequestStatus) =>

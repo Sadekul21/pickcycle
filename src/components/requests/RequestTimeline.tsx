@@ -4,6 +4,7 @@ import type { PickupRequest, RequestStatus } from "@/types/request";
 
 type Props = {
   request: PickupRequest;
+  forAdmin?: boolean;
 };
 
 type Step = {
@@ -12,7 +13,7 @@ type Step = {
   waitingText: string;
 };
 
-const getSteps = (request: PickupRequest): Step[] => {
+const getSteps = (request: PickupRequest, forAdmin?: boolean): Step[] => {
   const getDate = (status: RequestStatus) =>
     request.history.findLast((item) => item.status === status)?.date;
 
@@ -29,13 +30,13 @@ const getSteps = (request: PickupRequest): Step[] => {
     {
       title: "Approved by admin",
       date: getDate("APPROVED"),
-      waitingText: "In review now",
+      waitingText: forAdmin ? "Waiting for you" : "In review now",
     },
     { title: "Operator assigned", date: getDate("APPROVED"), waitingText: "" },
     {
       title: "Pickup scheduled",
       date: getDate("SCHEDULED"),
-      waitingText: "Waiting for your operator to confirm",
+      waitingText: "Waiting for the operator to confirm",
     },
     {
       title: "Waste collected",
@@ -50,7 +51,7 @@ const getSteps = (request: PickupRequest): Step[] => {
     {
       title: "Payment received",
       date: getDate("PAID"),
-      waitingText: "Your turn now",
+      waitingText: forAdmin ? "Waiting for the customer" : "Your turn now",
     },
     {
       title: "Sorted for recycling",
@@ -65,9 +66,9 @@ const getSteps = (request: PickupRequest): Step[] => {
   ];
 };
 
-export default function RequestTimeline({ request }: Props) {
+export default function RequestTimeline({ request, forAdmin }: Props) {
   const stopped = isStopped(request.status);
-  let steps = getSteps(request);
+  let steps = getSteps(request, forAdmin);
 
   if (stopped) {
     steps = steps.filter((step) => step.date);
