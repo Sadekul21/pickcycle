@@ -24,12 +24,6 @@ const getMessage = (request: PickupRequest) => {
         text: `${name} has been asked to pay ${fee}. You can record recycling after that.`,
         style: "bg-ice",
       };
-    case "PAID":
-      return {
-        title: "Ready to sort",
-        text: `${name} paid ${fee}. Sort the materials and record the results.`,
-        style: "bg-mint",
-      };
     case "COMPLETED":
       return {
         title: "Completed",
@@ -96,6 +90,24 @@ export default function OperatorPanel({ request, today }: Props) {
           customer for payment.
         </p>
         <ConfirmFee requestId={request._id} />
+      </section>
+    );
+  }
+
+  if (request.status === "PAID") {
+    return (
+      <section className="rounded-2xl bg-mint p-6">
+        <h2 className="text-[22px] leading-tight">Ready to sort</h2>
+        <p className="mt-2 break-words">
+          {request.customer.name} paid {formatPrice(request.finalFee ?? 0)}. Sort
+          the materials and record the results.
+        </p>
+        <Link
+          href={`/operator/recycling/${request._id}`}
+          className="btn btn-primary mt-4.5 h-13 w-full text-[15px]"
+        >
+          Record recycling
+        </Link>
       </section>
     );
   }

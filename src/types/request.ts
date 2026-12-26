@@ -21,6 +21,7 @@ export type RequestItem = {
   actualWeight: number | null;
   recyclableWeight: number | null;
   nonRecyclableWeight: number | null;
+  recyclingCenterId: string | null;
   recyclingCenter: string;
   processingNotes: string;
   processingStatus: "PENDING" | "PROCESSED";
