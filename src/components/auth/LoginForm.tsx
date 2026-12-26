@@ -47,6 +47,8 @@ export default function LoginForm({ redirectTo }: Props) {
       setLoading(false);
       if (error.status === 401) {
         setFormError("The email or password is not correct.");
+      } else if (error.status === 403) {
+        setFormError("This account has been deactivated. Please contact an admin.");
       } else if (error.status === 429) {
         setFormError("Too many tries. Please wait a moment and try again.");
       } else {

@@ -8,7 +8,7 @@ type Props<T> = {
   rows: T[];
   columns: Column<T>[];
   getKey: (row: T) => string;
-  renderBadge: (row: T) => React.ReactNode;
+  renderBadge?: (row: T) => React.ReactNode;
   renderActions?: (row: T) => React.ReactNode;
 };
 
@@ -31,7 +31,7 @@ export default function DataTable<T>({
                 {column.title}
               </th>
             ))}
-            <th>Status</th>
+            {renderBadge && <th>Status</th>}
             {renderActions && (
               <th>
                 <span className="sr-only">Actions</span>
@@ -55,7 +55,7 @@ export default function DataTable<T>({
                   {column.render(row)}
                 </td>
               ))}
-              <td>{renderBadge(row)}</td>
+              {renderBadge && <td>{renderBadge(row)}</td>}
               {renderActions && (
                 <td>
                   <div className="flex justify-end gap-2">
@@ -72,14 +72,18 @@ export default function DataTable<T>({
         {rows.map((row) => (
           <li key={getKey(row)} className="border-t border-line py-4">
             <div className="flex items-center justify-between gap-3">
-              <div className="min-w-0 text-[17px]">{mainColumn.render(row)}</div>
-              <div className="shrink-0">{renderBadge(row)}</div>
+              <div className="min-w-0 text-[17px] wrap-anywhere">
+                {mainColumn.render(row)}
+              </div>
+              {renderBadge && (
+                <div className="shrink-0">{renderBadge(row)}</div>
+              )}
             </div>
             <dl className="mt-2 grid gap-1.5 text-[15px]">
               {otherColumns.map((column) => (
                 <div key={column.title} className="flex justify-between gap-4">
                   <dt className="shrink-0 text-muted">{column.title}</dt>
-                  <dd className="min-w-0 text-right font-semibold break-words">
+                  <dd className="min-w-0 text-right font-semibold wrap-anywhere">
                     {column.render(row)}
                   </dd>
                 </div>

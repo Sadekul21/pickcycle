@@ -7,4 +7,5 @@ export type User = {
   image: string | null;
   phone: string;
   role: Role;
+  mustChangePassword: boolean;
 };

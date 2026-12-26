@@ -2,7 +2,10 @@ const timeZone = "Asia/Kuala_Lumpur";
 
 export const formatPrice = (amount: number) => `RM ${amount.toFixed(2)}`;
 
-export const formatWeight = (weight: number) => `${Number(weight.toFixed(2))} kg`;
+export const formatNumber = (value: number) =>
+  value.toLocaleString("en-GB", { maximumFractionDigits: 2 });
+
+export const formatWeight = (weight: number) => `${formatNumber(weight)} kg`;
 
 export const formatDate = (date: string, month: "long" | "short" = "long") =>
   new Date(date).toLocaleDateString("en-GB", {

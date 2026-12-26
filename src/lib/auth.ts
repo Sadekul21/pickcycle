@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
-import { MongoClient } from "mongodb";
+import { MongoClient, ObjectId } from "mongodb";
 import { isValidPhone } from "./validation";
 
 const client = new MongoClient(process.env.MONGODB_URI as string);
@@ -29,6 +29,35 @@ export const auth = betterAuth({
         required: false,
         defaultValue: "customer",
         input: false,
+      },
+      isActive: {
+        type: "boolean",
+        required: false,
+        defaultValue: true,
+        input: false,
+      },
+      mustChangePassword: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        input: false,
+      },
+    },
+  },
+  databaseHooks: {
+    session: {
+      create: {
+        before: async (session) => {
+          const user = await db
+            .collection("user")
+            .findOne({ _id: new ObjectId(session.userId) });
+
+          if (user?.isActive === false) {
+            throw new APIError("FORBIDDEN", {
+              message: "This account has been deactivated.",
+            });
+          }
+        },
       },
     },
   },

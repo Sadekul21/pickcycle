@@ -9,7 +9,7 @@ export const getUser = cache(async (): Promise<User | null> => {
 
   try {
     const session = await auth.api.getSession({ headers: requestHeaders });
-    if (!session) return null;
+    if (!session || session.user.isActive === false) return null;
 
     const { id, name, email, image, phone, role } = session.user;
     return {
@@ -19,6 +19,7 @@ export const getUser = cache(async (): Promise<User | null> => {
       image: image ?? null,
       phone: phone ?? "",
       role: (role ?? "customer") as Role,
+      mustChangePassword: session.user.mustChangePassword === true,
     };
   } catch (error) {
     console.error("Could not read the session:", error);
@@ -31,6 +32,7 @@ export const requireRole = async (role: Role) => {
 
   if (!user) redirect("/login");
   if (user.role !== role) redirect("/access-denied");
+  if (user.mustChangePassword) redirect("/set-password");
   if (role === "customer" && !user.phone) redirect("/add-phone");
 
   return user;
