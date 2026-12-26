@@ -42,6 +42,7 @@ const getMessage = (request: PickupRequest) => {
         title: "Payment received",
         text: `Thank you. We received ${formatPrice(request.finalFee ?? 0)}.`,
         style: "bg-mint",
+        button: "View payments",
       };
     case "COMPLETED": {
       const recycled = request.items.reduce(
@@ -90,7 +91,11 @@ export default function StatusMessage({ request }: Props) {
       <p className="mt-2 break-words">{text}</p>
       {button && (
         <Link
-          href="/dashboard/request-pickup"
+          href={
+            request.status === "PAID"
+              ? "/dashboard/payments"
+              : "/dashboard/request-pickup"
+          }
           className={`btn mt-4.5 h-12 px-5 text-[15px] ${
             request.status === "COMPLETED" ? "btn-primary" : "btn-neutral"
           }`}

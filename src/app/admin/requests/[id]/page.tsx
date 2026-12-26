@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CustomerPanel from "@/components/admin/CustomerPanel";
+import PaymentPanel from "@/components/admin/PaymentPanel";
 import RequestActions from "@/components/admin/RequestActions";
 import RequestSummary from "@/components/admin/RequestSummary";
 import BackLink from "@/components/dashboard/BackLink";
@@ -15,8 +16,8 @@ import { formatDate } from "@/lib/format";
 import { canCancel } from "@/lib/requests";
 import { getFromApi } from "@/lib/serverApi";
 import { requireRole } from "@/lib/session";
+import type { AdminRequest } from "@/types/payment";
 import type { Operator } from "@/types/people";
-import type { PickupRequest } from "@/types/request";
 
 export const metadata: Metadata = {
   title: "Request Details",
@@ -30,7 +31,7 @@ export default async function AdminRequestDetailsPage({ params }: Props) {
   await requireRole("admin");
   const { id } = await params;
   const [{ data: request, status }, { data: operators }] = await Promise.all([
-    getFromApi<PickupRequest>(`/admin/requests/${encodeURIComponent(id)}`),
+    getFromApi<AdminRequest>(`/admin/requests/${encodeURIComponent(id)}`),
     getFromApi<Operator[]>("/admin/operators"),
   ]);
 
@@ -77,6 +78,7 @@ export default async function AdminRequestDetailsPage({ params }: Props) {
           ) : (
             <RequestSummary request={request} />
           )}
+          {request.finalFee !== null && <PaymentPanel request={request} />}
           <RequestTimeline request={request} forAdmin />
         </div>
       </div>
