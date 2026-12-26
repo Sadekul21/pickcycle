@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, Menu, PanelLeft, X } from "lucide-react";
 import toast from "react-hot-toast";
+import Assistant from "@/components/assistant/Assistant";
 import NotificationBell from "@/components/notifications/NotificationBell";
 import Logo from "@/components/shared/Logo";
 import ProfileMenu from "@/components/shared/ProfileMenu";
@@ -207,7 +208,11 @@ export default function DashboardShell({ user, children }: Props) {
         </div>
       )}
 
-      <main className="relative min-w-0 flex-1 px-4 py-6 md:px-7 xl:px-9">
+      <main
+        className={`relative min-w-0 flex-1 px-4 pt-6 md:px-7 xl:px-9 ${
+          user.role === "customer" ? "pb-24" : "pb-6"
+        }`}
+      >
         <div className="absolute top-6 right-7 hidden items-center gap-3 md:flex xl:right-9">
           <NotificationBell
             href={notificationsLink}
@@ -218,6 +223,7 @@ export default function DashboardShell({ user, children }: Props) {
         </div>
         {children}
       </main>
+      {user.role === "customer" && <Assistant />}
     </div>
   );
 }
