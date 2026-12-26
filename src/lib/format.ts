@@ -29,6 +29,14 @@ export const formatDateTime = (date: string) =>
     timeZone,
   });
 
+export const formatTime = (date: string) =>
+  new Date(date).toLocaleTimeString("en-GB", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone,
+  });
+
 export const getToday = () =>
   new Date().toLocaleDateString("en-CA", { timeZone });
 

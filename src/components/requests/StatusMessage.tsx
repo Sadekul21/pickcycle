@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PayPanel from "@/components/payments/PayPanel";
 import { formatDate, formatPrice, formatWeight } from "@/lib/format";
 import type { PickupRequest } from "@/types/request";
 
@@ -36,12 +37,6 @@ const getMessage = (request: PickupRequest) => {
         text: "Your operator is confirming the final fee.",
         style: "bg-mint",
       };
-    case "AWAITING_PAYMENT":
-      return {
-        title: `Final fee ${formatPrice(request.finalFee ?? 0)}`,
-        text: "This is based on the weight we recorded at pickup.",
-        style: "bg-forest text-soft",
-      };
     case "PAID":
       return {
         title: "Payment received",
@@ -72,7 +67,7 @@ const getMessage = (request: PickupRequest) => {
         style: "bg-peach text-rust",
         button: "Request again",
       };
-    case "CANCELLED":
+    default:
       return {
         title: "This request was cancelled",
         text: "Nothing was collected and there’s nothing to pay.",
@@ -83,6 +78,10 @@ const getMessage = (request: PickupRequest) => {
 };
 
 export default function StatusMessage({ request }: Props) {
+  if (request.status === "AWAITING_PAYMENT") {
+    return <PayPanel request={request} />;
+  }
+
   const { title, text, style, button } = getMessage(request);
 
   return (
